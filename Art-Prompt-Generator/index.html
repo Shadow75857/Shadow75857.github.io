@@ -4,18 +4,53 @@
 	<meta charset="UTF-8">
 	<title>Daily Art Prompt Generator</title>
 
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 	<link rel = "stylesheet" href = "index.css">
 
-	<script src = "nouns.js"></script>
-	<script src = "adjectives.js"></script>
-	<script src = "verbs.js"></script>
+	<script src = "data.js"></script>
+
+	<!-- <script src = "nouns.js"></script> -->
+	<!-- <script src = "adjectives.js"></script> -->
+	<!-- <script src = "verbs.js"></script> -->
 
 	<script src = "index.js"></script>
 </head>
-<body onload = "generate()">
-	<div id = "main">
-		<h1>Today's Art Prompt:</h2>
-		<div id = "result">%result%</div>
+<body onload = "onload()">
+	<div id = "main" class = "container-flexible d-flex justify-content-between align-middle">
+		<div id = "calendar" class = "container p-5 border border-2 rounded col-2 text-center">
+			<input
+				type = "date"
+				id = "input_date"
+				class = "form-input p-2"
+				onChange = "inputDateOnChange()"
+				/>
+			<button
+				id = "button_reset"
+				onClick = "buttonResetOnClick()"
+				>
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-counterclockwise" viewBox="0 0 16 16">
+					<path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/>
+					<path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"/>
+				</svg>
+			</button>
+		</div>
+
+		<div class = "container p-5 border border-2 rounded col-6 text-center">
+			<h3 id = "title" class = "mb-5 text-secondary fw-bold">Today's Art Prompt:</h3>
+			<h1 id = "result" class = "fs-1">%result%</h1>
+		</div>
+
+		<div class = "container p-5 border border-2 rounded col-2 text-center">
+			<select
+				id = "select_current_set"
+				class = "form-select p-2"
+				onChange = "selectCurrentSetOnChange()"
+				>
+			</select>
+		</div>
 	</div>
+
 </body>
 </html>

@@ -1,20 +1,46 @@
-* {
+/*
+ * {
     background-color: #111111;
     color: #EEFFFF;
 }
+*/
 
-#main {
-	text-align: center;
-	margin: auto;
-	margin-top: 20vh;
+body {
+	background-color: #111111;
 }
 
-h1 {
-	font-weight: bold;
-	font-family: 'Papyrus';
+#title {
+	font-family: 'Times New Roman';
 }
 
 #result {
-	font-size: 20pt;
 	font-family: 'Comic Sans MS';
+}
+
+#main {
+	margin-top: 10vh;
+}
+
+#main div {
+	height: 400px;
+	padding-top: 30px;
+
+	border-color: #888888;
+	background-color: #131313;
+	box-shadow: #080808 0px 10px 10px;
+}
+
+#button_reset {
+	border: none;
+	background-color: #111111;
+	opacity: 50%;
+	transition: all 0.2s;
+}
+
+#button_reset:hover {
+	opacity: 100%;
+}
+
+#button_reset:active {
+	opacity: 75%;
 }

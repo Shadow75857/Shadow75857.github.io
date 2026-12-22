@@ -1,12 +1,28 @@
 let seed = 0;
+let current_set_name = "Tojestjaktentober 2026";
+let date;
+
+function onload() {
+	fillSelect();
+
+	updateCurrentSetName();
+	resetDate();
+
+	generate();
+}
 
 function generate() {
-	let date = Date.now();
 	let day = date / (24 * 60 * 60 * 1000);
 
 	//day -= Math.floor(Math.random() * 1000);
 
 	seed = Math.floor(day);
+
+	let current_set = DATA[current_set_name];
+
+	let NOUNS = current_set.nouns;
+	let VERBS = current_set.verbs;
+	let ADJECTIVES = current_set.adjectives;
 
 	let noun_1 = NOUNS[rng() % NOUNS.length];
 	let noun_2 = NOUNS[rng() % NOUNS.length];
@@ -47,9 +63,21 @@ function generate() {
 		adjective_4 = "";
 	}
 
+	let escape_second_noun = verb[verb.length - 1] == "&";
+
+	if(r_verb && escape_second_noun) {
+		r_noun_2 = true;
+	}
+
+	if(escape_second_noun) {
+		verb = verb.substring(0, verb.length - 1);
+	}
+
+	/*
 	if(r_verb && (verb == "Dressed Up As" || verb == "Hitting")) {
 		r_noun_2 = true;
 	}
+	*/
 
 	if(r_verb) {
 		if(r_noun_2) {
@@ -60,7 +88,7 @@ function generate() {
 	} else {
 		prompt = `${adjective_1} ${adjective_2} ${noun_1}`;
 	}
-	
+
 	document.getElementById("result").innerHTML = prompt;
 }
 
@@ -75,3 +103,34 @@ function rng() {
 
 	return random;
 }
+
+function fillSelect() {
+	let content = "";
+	/*
+	for(let i = 0; i < Object.keys(DATA).length; i++) {
+		content += `<option value = "${DATA[i]}">${DATA[i]}</option>`;
+	}*/
+
+	for(let key in DATA) {
+		content += `<option value = "${key}">${key}</option>`;
+	}
+
+	document.getElementById("select_current_set").innerHTML = content;
+}
+
+function updateCurrentSetName() {
+	current_set_name = document.getElementById("select_current_set").value;
+}
+
+function updateDate() {
+	date = document.getElementById("input_date").valueAsNumber;
+}
+
+function resetDate() {
+	date = Date.now();
+	document.getElementById("input_date").valueAsNumber = date;
+}
+
+function inputDateOnChange() { updateDate(); generate(); }
+function selectCurrentSetOnChange() { updateCurrentSetName(); generate(); }
+function buttonResetOnClick() { resetDate(); generate(); }
