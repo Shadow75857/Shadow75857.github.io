@@ -124,6 +124,9 @@ function updateCurrentSetName() {
 
 function updateDate() {
 	date = document.getElementById("input_date").valueAsNumber;
+	if(isNaN(date)) {
+		resetDate();
+	}
 }
 
 function resetDate() {
